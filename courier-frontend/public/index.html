@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>Courier Tracking | Rastreo de envíos</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Courier Tracking inicio">
+      <span class="brand-mark">C</span>
+      <span>COURIER<span class="brand-light">TRACKING</span></span>
+    </a>
+    <span class="top-tag"><i></i> Sistema de rastreo nacional</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LOGÍSTICA · RASTREO DISTRIBUIDO</p>
+        <h1>Tu envío, <span>siempre localizado.</span></h1>
+        <p class="subtitle">Consulta el recorrido de tu paquete y revisa cada actualización registrada en nuestros nodos.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="parcel">▣</div><span class="pin pin-a">UIO</span><span class="pin pin-b">GYE</span><span class="pin pin-c">MAN</span>
+      </div>
+    </section>
+
+    <section class="search-card">
+      <div class="search-heading">
+        <div class="search-icon">⌕</div>
+        <div><h2>Rastrea tu paquete</h2><p>Escribe el número de guía que deseas consultar.</p></div>
+      </div>
+      <form id="tracking-form">
+        <label for="guide">Número de guía</label>
+        <div class="search-row">
+          <input id="guide" name="guide" type="text" maxlength="20" placeholder="Ej. UIO-000001" autocomplete="off" required>
+          <button id="search-button" type="submit"><span>Consultar envío</span><b>→</b></button>
+        </div>
+        <p class="hint">Ejemplos de prueba del proyecto: UIO-000001, GYE-000001 o MAN-000001.</p>
+      </form>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <section id="results" class="results" hidden>
+      <div class="result-head">
+        <div><p class="eyebrow">RESULTADO DE CONSULTA</p><h2 id="result-title">Historial del envío</h2></div>
+        <span id="event-count" class="count-pill"></span>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-tile"><span>NÚMERO DE GUÍA</span><strong id="summary-guide">—</strong></article>
+        <article class="summary-tile"><span>ÚLTIMO MOVIMIENTO</span><strong id="summary-status">—</strong></article>
+        <article class="summary-tile"><span>NODO DEL ÚLTIMO REGISTRO</span><strong id="summary-node">—</strong></article>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-title"><div><h3>Historial de seguimiento</h3><p>Eventos devueltos por el procedimiento almacenado</p></div><span class="live-dot">Datos de SQL Server</span></div>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <section class="nodes">
+      <div><span class="node-dot uio"></span><strong>Quito</strong><small>Hub matriz</small></div>
+      <div><span class="node-dot gye"></span><strong>Guayaquil</strong><small>Hub Costa Sur</small></div>
+      <div><span class="node-dot man"></span><strong>Manta</strong><small>Terminal portuaria</small></div>
+    </section>
+  </main>
+
+  <footer><span>COURIER TRACKING</span><span>Proyecto académico · Bases de Datos Distribuidas</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
